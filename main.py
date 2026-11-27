@@ -34,9 +34,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(WORD)
-    # Self-check gate: what was written must be exactly the entry.
+    # Self-check gate: what was written must be exactly the entry,
+    # and it must still satisfy the competition gate on its own.
     with open("/output/entry.txt", encoding="utf-8") as f:
-        assert f.read() == WORD
+        written = f.read()
+    assert written == WORD
+    assert 1 <= len(written) <= 111 and not any(c.isspace() for c in written)
 
 
 if __name__ == "__main__":
